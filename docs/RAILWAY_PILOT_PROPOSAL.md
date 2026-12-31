@@ -208,3 +208,29 @@ The system remains advisory and human-reviewed. It must not be the sole basis fo
 **Applicant:** [Applicant / organisation]  
 **Authorised representative:** [Name / designation]  
 **Date:** [Insert date]
+
+
+## 15. Existing railway work and differentiation
+
+The proposal must acknowledge **Project DRISHTI**, developed through Northeast Frontier Railway and IIT Guwahati/TIH. Public project information describes high-speed cameras, intelligent lighting and AI to inspect passing freight wagons, identify wagon numbers, and check doors, locks and seals; the project site reports inauguration in September 2026 and operational reporting. This is directly adjacent to the challenge and means a generic “AI camera checks freight seals” pitch would not be sufficiently differentiated.
+
+Our proposed feasibility work should therefore be positioned as a **low-cost, portable, operator-led inspection and evidence workflow**, only if the railway sponsor confirms this fills a distinct gap. Candidate differentiators to validate—not assume—are:
+- handheld/phone-first inspection at loading/unloading points without a fixed wayside installation;
+- use at locations or for wagon/seal types not covered by an existing fixed-camera system;
+- low-cost guided close-up capture, serial/QR reading and comparison with an authorised expected record;
+- offline-first inspection and later sync for locations with weak connectivity;
+- interoperable evidence and exception records that complement, rather than duplicate or replace, existing railway systems.
+
+Before committing to the differentiators, request a technical briefing on DRISHTI's supported seal families, operating envelope, coverage, data interfaces, costs, false-alert profile and deployment gaps. Do not claim superiority over DRISHTI without comparative test data.
+
+References for landscape review:
+- Project DRISHTI information from IIT Guwahati Technology Innovation Hub: https://iitgdrishti.in/en
+- IIT Guwahati Technology Innovation Hub: https://www.iitgtidf.com/
+- Indian Railways RailTech Policy announcement (PIB): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233083&lang=1&reg=3
+- Government of India parliamentary answer describing RailTech funding terms: https://sansad.in/getFile/annex/270/AU3315_FWTGmG.pdf?source=pqars
+
+## 16. RailTech Policy funding context
+
+The RailTech Policy is described in the Government of India parliamentary answer as providing support on a 50:50 cost-sharing basis, with a maximum grant of ₹3 crore for prototype development and trials and scale-up support up to five times the initial grant, subject to a ₹10 crore ceiling. These are policy ceilings, **not an entitlement or an approval**. Eligibility, cost-share treatment, eligible expenses, milestone releases and the current portal rules must be checked against the live official policy and challenge page before any application.
+
+The internal ₹14.1–26.2 lakh demonstrator estimate in this document is our feasibility planning envelope. It is not a request for the maximum policy grant and must not be represented as a confirmed eligible budget.
