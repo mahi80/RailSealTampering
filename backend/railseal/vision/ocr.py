@@ -1,3 +1,5 @@
+from importlib.util import find_spec
+
 from PIL import Image
 
 
@@ -8,19 +10,16 @@ class IdentifierReader:
         self.enabled = enabled
         self.status = "disabled"
         if enabled:
-            try:
-                import pytesseract
-                self.status = "ready"
-            except ImportError:
-                self.status = "dependency_missing"
+            self.status = "ready" if find_spec("pytesseract") else "dependency_missing"
 
     def read(self, image: Image.Image) -> str | None:
         if not self.enabled or self.status != "ready":
             return None
         try:
             import pytesseract
+
             value = " ".join(pytesseract.image_to_string(image, config="--psm 6").split())
             return value or None
-        except Exception:
+        except (RuntimeError, OSError):
             self.status = "runtime_error"
             return None
