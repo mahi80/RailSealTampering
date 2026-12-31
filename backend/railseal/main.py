@@ -8,6 +8,7 @@ from PIL import Image, UnidentifiedImageError
 
 from railseal.config import get_settings
 from railseal.schemas import InspectionResult
+from railseal.store import InspectionStore
 from railseal.vision.detector import SealDetector
 from railseal.vision.ocr import IdentifierReader
 
@@ -26,6 +27,7 @@ app.add_middleware(
 )
 detector = SealDetector(settings.model_path)
 reader = IdentifierReader(settings.ocr_enabled)
+store = InspectionStore(settings.database_path)
 
 
 def normalize_identifier(value: str) -> str:
@@ -60,6 +62,7 @@ def capabilities() -> dict[str, str | bool]:
         "seal_detector": detector.status,
         "ocr": reader.status,
         "model_weights_loaded": detector.status == "ready",
+        "persistent_metadata": True,
         "operational_decision_support": False,
     }
 
@@ -100,7 +103,7 @@ async def create_inspection(
         match = normalize_identifier(expected_identifier) == normalize_identifier(observed)
         if not match:
             flags.append("identifier_mismatch_requires_human_review")
-    return InspectionResult(
+    result = InspectionResult(
         inspection_id=str(uuid4()),
         image_sha256=sha256(raw).hexdigest(),
         image_width=pil_image.width,
@@ -113,3 +116,13 @@ async def create_inspection(
         expected_identifier_match=match,
         advisory_flags=flags,
     )
+    store.save(result)
+    return result
+
+
+@app.get("/v1/inspections/{inspection_id}", response_model=InspectionResult)
+def get_inspection(inspection_id: str) -> InspectionResult:
+    result = store.get(inspection_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Inspection not found.")
+    return result
