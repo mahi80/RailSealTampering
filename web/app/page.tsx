@@ -5,7 +5,7 @@ import { ChangeEvent, useState } from "react";
 type Result = {
   inspection_id: string;
   detector_status: string;
-  ocr_status: string;
+  ocr_status: string;\n  ocr_source: string;
   observed_identifier: string | null;
   expected_identifier_match: boolean | null;
   advisory_flags: string[];
@@ -76,7 +76,7 @@ export default function Home() {
             <div className="result-body">
               <div className="metric-grid">
                 <div><small>DETECTOR</small><strong>{result.detector_status}</strong></div>
-                <div><small>OCR</small><strong>{result.ocr_status}</strong></div>
+                <div><small>OCR</small><strong>{result.ocr_status}</strong><small className="submetric">{result.ocr_source.replaceAll("_", " ")}</small></div>
               </div>
               <div className="observation"><small>OBSERVED IDENTIFIER</small><strong>{result.observed_identifier ?? "Unavailable"}</strong></div>
               <div className="observation"><small>EXPECTED ID COMPARISON</small><strong>{result.expected_identifier_match === null ? "Not evaluated" : result.expected_identifier_match ? "Match" : "Mismatch — review required"}</strong></div>
