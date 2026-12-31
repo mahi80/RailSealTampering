@@ -34,3 +34,14 @@ def test_inspection_without_weights_is_advisory() -> None:
     assert body["review_status"] == "needs_review"
     assert body["detector_status"] != "ready"
     assert "does not establish seal authenticity" in body["disclaimer"]
+
+
+def test_inspection_exposes_ocr_source_fallback() -> None:
+    buffer = BytesIO()
+    Image.new("RGB", (64, 64), "white").save(buffer, format="JPEG")
+    response = client.post(
+        "/v1/inspections",
+        files={"image": ("test.jpg", buffer.getvalue(), "image/jpeg")},
+    )
+    assert response.status_code == 200
+    assert response.json()["ocr_source"] == "full_image_fallback"
