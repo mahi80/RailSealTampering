@@ -45,3 +45,17 @@ def test_inspection_exposes_ocr_source_fallback() -> None:
     )
     assert response.status_code == 200
     assert response.json()["ocr_source"] == "full_image_fallback"
+
+
+def test_inspection_can_be_retrieved_after_creation() -> None:
+    buffer = BytesIO()
+    Image.new("RGB", (64, 64), "white").save(buffer, format="JPEG")
+    created = client.post(
+        "/v1/inspections",
+        files={"image": ("test.jpg", buffer.getvalue(), "image/jpeg")},
+    )
+    assert created.status_code == 200
+    inspection_id = created.json()["inspection_id"]
+    retrieved = client.get(f"/v1/inspections/{inspection_id}")
+    assert retrieved.status_code == 200
+    assert retrieved.json()["inspection_id"] == inspection_id
