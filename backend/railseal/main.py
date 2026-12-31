@@ -19,6 +19,10 @@ detector = SealDetector(settings.model_path)
 reader = IdentifierReader(settings.ocr_enabled)
 
 
+def normalize_identifier(value: str) -> str:
+    return "".join(value.split()).casefold()
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "environment": settings.app_env}
@@ -62,8 +66,7 @@ async def create_inspection(
         flags.append("identifier_unavailable_or_ocr_disabled")
     match = None
     if expected_identifier and observed:
-        normalize = lambda value: "".join(value.split()).casefold()
-        match = normalize(expected_identifier) == normalize(observed)
+        match = normalize_identifier(expected_identifier) == normalize_identifier(observed)
         if not match:
             flags.append("identifier_mismatch_requires_human_review")
     return InspectionResult(
