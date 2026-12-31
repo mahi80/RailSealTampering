@@ -26,7 +26,7 @@ A camera-assisted, human-in-the-loop inspection system that captures seal images
 - Synthetic seal-like image and YOLO-label generator for plumbing tests only.
 - API tests and GitHub Actions CI workflow.
 
-See [development guide](docs/DEVELOPMENT.md), [dataset schema](docs/DATASET_SCHEMA.md), and [initial technical thoughts](docs/INITIAL_THOUGHTS.md).
+See the [development guide](docs/DEVELOPMENT.md), [dataset schema](docs/DATASET_SCHEMA.md), [initial technical thoughts](docs/INITIAL_THOUGHTS.md), [Railway pilot concept proposal](docs/RAILWAY_PILOT_PROPOSAL.md), and [proposal submission checklist](docs/RAILWAY_SUBMISSION_CHECKLIST.md).
 
 ## Quick start
 
