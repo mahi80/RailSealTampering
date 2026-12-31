@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 from pydantic import BaseModel, Field
 
@@ -17,13 +17,14 @@ class Detection(BaseModel):
 
 class InspectionResult(BaseModel):
     inspection_id: str
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     image_sha256: str
     image_width: int
     image_height: int
     detector_status: str
     detections: list[Detection] = []
     ocr_status: str
+    ocr_source: str = "full_image_fallback"
     observed_identifier: str | None = None
     expected_identifier_match: bool | None = None
     review_status: ReviewStatus = ReviewStatus.NEEDS_REVIEW
