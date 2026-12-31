@@ -23,6 +23,8 @@ A camera-assisted, human-in-the-loop inspection system that captures seal images
 - Optional OCR adapter; disabled by default.
 - Image type, upload-size and pixel-count checks.
 - SHA-256 image digest in the inspection response.
+- SQLite persistence for inspection metadata and an inspection lookup endpoint; original image bytes are not stored.
+- OCR uses the detected seal crop when available and reports full-image fallback otherwise.
 - Synthetic seal-like image and YOLO-label generator for plumbing tests only.
 - API tests and GitHub Actions CI workflow.
 
