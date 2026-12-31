@@ -11,4 +11,5 @@ models/*.onnx
 models/*.tflite
 node_modules/
 .next/
-\n*.sqlite3\n
+
+*.sqlite3
