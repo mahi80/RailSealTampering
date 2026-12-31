@@ -5,7 +5,8 @@ import { ChangeEvent, useState } from "react";
 type Result = {
   inspection_id: string;
   detector_status: string;
-  ocr_status: string;\n  ocr_source: string;
+  ocr_status: string;
+  ocr_source: string;
   observed_identifier: string | null;
   expected_identifier_match: boolean | null;
   advisory_flags: string[];
