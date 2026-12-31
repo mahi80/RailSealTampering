@@ -23,6 +23,6 @@ Run pytest -q and ruff check backend tools tests.
 ## Current limitations
 - No trained detector weights are supplied.
 - OCR is disabled by default and requires a separately installed OCR engine.
-- Inspection responses are in-memory only; persistent storage, user authentication, device identity and production audit storage are not implemented yet.
+- Inspection metadata is persisted locally in SQLite; original image bytes are not stored. The local database is not production-hardened or encrypted by this prototype. User authentication, device identity, approved evidence object storage and production audit storage are not implemented yet.
 - No railway system integration is present.
 - All model output is advisory and requires human review.
