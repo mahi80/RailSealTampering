@@ -42,11 +42,15 @@ async def create_inspection(
     if len(raw) > settings.max_upload_mb * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Image exceeds upload limit.")
     try:
+        with Image.open(BytesIO(raw)) as probe:
+            probe.verify()
         pil_image = Image.open(BytesIO(raw)).convert("RGB")
-        pil_image.verify()
+        if pil_image.width * pil_image.height > 24_000_000:
+            raise HTTPException(status_code=413, detail="Image dimensions exceed safe limit.")
+    except HTTPException:
+        raise
     except (UnidentifiedImageError, OSError, ValueError):
         raise HTTPException(status_code=400, detail="Image file is invalid.") from None
-    pil_image = Image.open(BytesIO(raw)).convert("RGB")
     detections = detector.predict(pil_image)
     observed = reader.read(pil_image)
     flags: list[str] = []
@@ -58,8 +62,8 @@ async def create_inspection(
         flags.append("identifier_unavailable_or_ocr_disabled")
     match = None
     if expected_identifier and observed:
-        norm = lambda value: "".join(value.split()).casefold()
-        match = norm(expected_identifier) == norm(observed)
+        normalize = lambda value: "".join(value.split()).casefold()
+        match = normalize(expected_identifier) == normalize(observed)
         if not match:
             flags.append("identifier_mismatch_requires_human_review")
     return InspectionResult(
